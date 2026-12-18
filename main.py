@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Write the one-line status update entry for the make.fun bounty."""
+"""Write the one-line status update entry for the make.fun bounty.
+
+The gate contract is narrow on purpose: emit exactly one sentence of at
+most 160 characters into ``entry.txt``. The preferred home for that file
+is the directory named by ``MAKEFUN_OUTPUT_DIR``; ``/output`` is the
+documented default, and the current working directory is only a last
+resort so a local run still produces something inspectable.
+"""
 
 import os
 from pathlib import Path
@@ -11,6 +18,7 @@ ENTRY = (
 
 
 def candidate_paths() -> list[Path]:
+    """Return output locations in priority order, most specific first."""
     paths: list[Path] = []
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if output_dir:
